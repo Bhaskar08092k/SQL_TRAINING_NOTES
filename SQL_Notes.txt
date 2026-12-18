@@ -1,0 +1,779 @@
+
+
+Oracle: 
+
+Oracle is a Relational Database Management Systems(RDBMS).
+
+It is used to store  manage (update/delete) and retreive application data.
+
+
+we need a table.
+
+TABLE CREATE / ALTER / TRUNK / ==> DDL (DATA DEFINATION Language.
+
+
+SELECT
+INSERT
+UPDATE
+DELETE
+
+All above statements are called DML (Data Manuplation Language)
+
+To Create table:
+
+CREATE TABLE EMPLOYEE (
+		EMP_ID NUMBER(10) PRIMARY KEY,
+		EMP_NAME VARCHAR2(50) NOT NULL,
+		DEPARTMENT VARCHAR2(30),
+		SALARY NUMBER(10,2),
+		CITY VARCHAR2(30),
+		JOIN_DATE DATE
+		);
+
+INSERT INTO EMPLOYEE (EMP_ID,EMP_NAME,DEPARTMENT,SALARY,CITY,JOIN_DATE) VALUES (1,'RAVI','JAVA',1000,'HYDERABAD',23-SEP-2024);
+SELECT * FROM EMPLOYEE;
+SELECT * FROM EMPLOYEE WHERE EMP_ID=1;
+
+
+SELECT * FROM HR.COUNTRIES;
+
+SELECT * FROM HR.COUNTRIES WHERE REGION_ID=30;
+
+SELECT * FROM HR.COUNTRIES WHERE COUNTRY_NAME='India';
+
+SELECT COUNTRY_ID,COUNTRY_NAME FROM HR.COUNTRIES WHERE COUNTRY_NAME='India';
+
+INSERT INTO HR.COUNTRIES(COUNTRY_ID,COUNTRY_NAME,REGION_ID) VALUES ('SL','Srilanka',80);
+
+INSERT INTO HR.COUNTRIES VALUES ('SL','Srilanka',80);
+
+
+SELECT * FROM EMPLOYEE WHERE EMP_ID=100;
+
+
+SELECT COUNT(*) FROM EMPLOYEE WHERE CITY='HYDERABAD';
+SELECT COUNT(*) FROM EMPLOYEE WHERE CITY='CHENNAI';
+
+SELECT * FROM EMPLOYEE WHERE CITY='CHENNAI';
+
+UPDATE:
+
+100
+RAVI
+JAVA
+10000
+HYDERABAD
+10/20/2024
+
+
+UPDATE EMPLOYEE SET SALARY=12000 WHERE EMP_ID=100;
+
+100
+RAVI
+JAVA
+12000
+HYDERABAD
+10/20/2024
+
+
+UPDATE EMPLOYEE SET SALARY= 15000 WHERE SALARY=10000;
+
+
+
+
+
+
+
+
+UPDATE HR.COUNTRIES SET REGION_ID=90 WHERE COUNTRY_ID='SL';
+
+UPDATE HR.COUNTRIES SET REGION_ID=90,COUNTRY_NAME='Srilaka1' WHERE COUNTRY_ID='SL';
+
+UPDATE HR.COUNTRIES SET 
+
+
+
+DELETE:
+
+DELETE FROM EMPLOYEE WHERE EMP_ID=100;
+DELETE FROM EMPLOYEE WHERE EMP_NAME='RAVI';
+DELETE FROM EMPLOYEE WHERE DEPARTMENT='JAVA';
+
+
+*****************************************************************************
+11/1/2026:
+
+Today will discuss about PRIMARY key and Forigien Key relationn ship.
+
+Will take example as Emloyee and department relation and how we need maintain data and how we need to fetch the data.
+
+1. First will create Departmen table with Primary key
+2. Second will create Emplpuyee table with primary and forigien key.
+
+1. Primary Key:
+RULES FOR PRIMARY KEY:
+. Cannot contain NULL values.
+. Cannot contain deuplicate values.
+. Only one primary key contstraint per table (It can contain multi[le columns) 
+
+
+Deplartment table:
+
+CREATE TABLE DEPARTMENT {
+	DEPARTMENT_ID NUMBER PRIMARY KEY,
+	DEPARTMENT_NAME VARCHAR2(50)
+	);
+	
+	Note: From the above table DEPARTMENT_ID is the primary key.
+
+2. Foreign Key:
+
+Employee Table:
+
+CREATE TABLE EMPLOYEE (
+		EMP_ID NUMBER(10) PRIMARY KEY,
+		EMP_NAME VARCHAR2(50) NOT NULL,
+		SALARY NUMBER(10,2),
+		CITY VARCHAR2(30),
+		JOIN_DATE DATE
+		DEPARTMENT_ID FK_DEPARTMENT FOREIGN KEY (DEPARTMENT_ID)
+		REFERENCE DEPARTMENT(DEPARTMENT_ID)
+		);
+		
+
+
+Notes:
+EMP_ID : Primary Key
+DEPARTMENT_ID : Foreign Key
+DEPARTMENT.DEPARTMENT_ID : Reference primay key.
+
+
+Important Note: 
+. While inserting a record into Emloyee table department_id is not null and it is amandatory field.
+. While inserting a record into Emloyee table. Department_id should be available in DEPARTMENT table. Else SQL will throgh exception.
+. We can use same department_id for multiple employees.
+
+. While trying to insert employee record witl department_id which not available in Department table will get below error in SQL.
+ERROR:
+
+Integrity constraint voildated - Parent key not found.
+
+Examples:
+
+SELECT * FROM HR.DEPARTMENTS;
+
+SELECT * FROM HR.EMPLOYEES;
+
+SELECT * FROM HR.EMPLOYEES E , HR.DEPARTMENTS D WHERE E.DEPARTMENT_ID = D.DEPARTMENT_ID;
+
+SELECT * FROM HR.EMPLOYEES E , HR.DEPARTMENTS D WHERE E.DEPARTMENT_ID = D.DEPARTMENT_ID AND D.DEPARTMENT_ID=10;
+
+FOR SQL SITE: https://freesql.com/
+
+SELECT E.FIRST_NAME EMPLYOEENAME, E.EMAIL EMAILADDRESS, E.PHONE_NUMBER PNUMBER,D.DEPARTMENT_NAME DEPTNAME FROM HR.EMPLOYEES E , HR.DEPARTMENTS D WHERE E.DEPARTMENT_ID = D.DEPARTMENT_ID AND D.DEPARTMENT_ID=30;
+
+SELECT E.FIRST_NAME , E.EMAIL , E.PHONE_NUMBER ,D.DEPARTMENT_NAME  FROM HR.EMPLOYEES E , HR.DEPARTMENTS D WHERE E.DEPARTMENT_ID = D.DEPARTMENT_ID AND D.DEPARTMENT_ID=30;
+
+
+COMPOSITE KEY:
+
+		
+CREATE TABLE STUDENT_COURSE(
+			STUDENT_ID NUMBER,
+			COURSE_ID NUMBER,
+			COURSE_NAME VARCHAR2(50),
+			MARKS NUMBER,
+			CONSTRAINT PK_STUDENT_COURSE PRIMARY KEY (STUDENT_ID,COURSE_ID)
+			);
+			
+****************************************************************************************************************************************
+
+Today  we will discuss about the JOINS:
+ 			
+Most;y joins are using for to fetch the data from 2 or more tables.
+
+1. INNER JOIN
+2. LEFT OUTER JOIN
+3. RIGHT OUTER JOIN
+4. FULL OUTER JOIN
+5. CROSS JOIN
+6. SELF JOIN
+			
+			
+CREATE TABLE EMPLOYEE (
+		EMP_ID NUMBER(10) PRIMARY KEY,
+		EMP_NAME VARCHAR2(50) NOT NULL,
+		SALARY NUMBER(10,2),
+		DEPT_ID NUMBER
+		);
+
+CREATE TABLE DEPARTMENT {
+	DEPT_ID NUMBER PRIMARY KEY,
+	DEPT_NAME VARCHAR2(50)
+	);
+	
+EMPLOYEE:	
+
+INSERT INTO EMPLOYEE VALUES(1,'RAVI',5000,10);	
+INSERT INTO EMPLOYEE VALUES(2,'INDRA',6000,20);	
+INSERT INTO EMPLOYEE VALUES(3,'NATH',7000,10);	
+INSERT INTO EMPLOYEE VALUES(4,'SAI',5000,30);	
+INSERT INTO EMPLOYEE VALUES(5,'VINAY',5000,NULL);
+
+DEPARTMENT:SAI 
+INSERT INTO DEPARTMENT VALUES(10,'IT');
+INSERT INTO DEPARTMENT VALUES(20,'HR');
+INSERT INTO DEPARTMENT VALUES(30,'FINANCE');
+INSERT INTO DEPARTMENT VALUES(40,'SALES');
+		
+1. INNER JOIN: Return only matching records.
+
+SELECT E.EMP_ID, E.EMP_NAME, D.DEPT_NAME 
+FROM EMPLOYEE E, 
+INNER JOIN DEPARTMENT D		
+ON E.DEPT_ID = D.DEPT_ID;
+
+O/P:
+1  RAVI   IT
+2  INDRA  HR
+3  NATH   IT
+4  SAI    FINANCE
+
+
+2. LEFT OUTER JOIN: Returns all records from left table and matching records from the right table.
+
+SELECT E.EMP_NAME , D.DEPT_NAME
+FROM EMPLOYEE E,
+LEFT JOIN DEPARTMENT D
+ON E.DEPT_ID = D.DEPT_ID; 
+
+O/P:
+RAVI     IT
+INDRA    HR
+NATH     IT
+SAI      FINANCE
+VINAY    NULL
+
+
+3. RIGHT OUTER JOIN: Return all records from the right table and matching records from the left table.
+
+SELECT E.EMP_NAME , D.DEPT_NAME
+FROM EMPLOYEE E,
+RIGHT JOIN DEPARTMENT D
+ON E.DEPT_ID = D.DEPT_ID; 
+
+O/P:
+
+RAVI     IT
+NATH     IT
+INDRA    HR
+SAI      FINANCE
+NULL     SALES
+
+
+
+4. FULL OUTER JOIN: Returns all matching and non-matching records from both tables.
+
+
+SELECT E.EMP_NAME , D.DEPT_NAME
+FROM EMPLOYEE E,
+FULL OUTER JOIN DEPARTMENT D
+ON E.DEPT_ID = D.DEPT_ID; 
+
+
+RAVI     IT
+INDRA    HR
+NATH     IT
+SAI      FINANCE
+VINAY    NULL
+NULL     SALES
+
+
+
+
+5. CROSS JOIN: Every Employee is combined with evert department.
+
+SELECT E.EMP_NAME , D.DEPT_NAME
+FROM EMPLOYEE E,
+CROSS JOIN DEPARTMENT D;
+
+O/P:
+Employees:   5 
+Department:  4
+
+Total recods =   5*4 = 20;
+
+
+6. SELF JOIN: A table joins with itself.
+
+
+CREATE  TABLE EMP(
+		EMP_ID NUMBER,
+		EMP_NAME VARCHAR2(50),
+		MANAGER_ID NUMBER
+		);
+		
+		
+INSERT INTO EMP VALUES(1,'RAVI',NULL);	
+INSERT INTO EMP VALUES(2,'INDRA',1);
+INSERT INTO EMP VALUES(3,'SAI',1);		
+INSERT INTO EMP VALUES(4,'NATH',2);
+
+SELECT E.EMP_NAME AS EMPLOYEENAME,
+       M.EMP_NAME AS MANAGERNAME
+	   
+	   FROM EMP E
+	   LEFT JOIN EMP M
+	   ON E.MANAGER_ID = E.EMP_ID;
+
+
+
+O/P: 
+
+RAVI     NULL
+INDRA    RAVI
+SAI      RAVI
+NATH     INDRA
+
+
+*****************************************************************************************************************
+
+Aggregate functions in Oracle:
+
+1. COUNT()
+2. SUM()
+3. AVG()
+4. MAX()
+5. MIN()
+				
+SELECT * FROM HR.EMPLOYEES;
+
+SELECT AVG(SALARY) FROM HR.EMPLOYEES;
+--6461.832
+
+SELECT * FROM HR.EMPLOYEES WHERE SALARY>6461.832;
+
+SELECT * FROM HR.EMPLOYEES WHERE SALARY>(SELECT AVG(SALARY) FROM HR.EMPLOYEES);
+
+--COUNT
+
+SELECT COUNT(*) FROM HR.EMPLOYEES;
+SELECT COUNT(*) FROM HR.EMPLOYEES WHERE SALARY>6461.832;
+SELECT COUNT(*) FROM HR.EMPLOYEES WHERE SALARY>(SELECT AVG(SALARY) FROM HR.EMPLOYEES);
+
+--MAX()
+SELECT MAX(SALARY) FROM HR.EMPLOYEES;
+
+--MIN()
+SELECT MIN(SALARY) FROM HR.EMPLOYEES;
+
+--SUM()
+
+SELECT SUM(SALARY) FROM HR.EMPLOYEES;
+
+Eample: Find total salary from department wise.
+
+SELECT DEPARTMENT_ID, SUM(SALARY) FROM HR.EMPLOYEES
+GROUP BY DEPARTMENT_ID;				
+
+Below query include all aggregate functions with exaples.
+
+SELECT DEPARTMENT_ID,
+        COUNT(*) AS TOTAL_EMPLOYESS,
+        AVG(SALARY) AS AVERAGE_SALARY,
+        MAX(SALARY) AS MAX_SALARY,
+        MIN(SALARY) AS MIN_SALARY
+        FROM HR.EMPLOYEES GROUP BY DEPARTMENT_ID;
+		
+Include Having check
+
+SELECT DEPARTMENT_ID, SUM(SALARY) AS TOTAL_SALARY
+    FROM HR.EMPLOYEES
+    GROUP BY DEPARTMENT_ID
+    HAVING SUM(SALARY) > 100000;		
+	
+	
+****************************************************************************************************************	
+
+Today will discuss about Set Operators.
+
+To combine the results of two or SELECT  statements.
+
+
+1. UNION
+2. UNION All
+3. INTERSECT
+4. MINUS
+
+EMPLOYEE_A
+
+1        RAVI
+2        INDRA
+3        NATH
+
+EMPLOYEE_B
+
+2      INDRA
+3      NATH
+4      SAI
+
+
+1. UNION: Combines restults from both tables and remove the duplicates.
+
+SELECT EMP_ID, EMP_NAME FROM EMPLOYEE_A
+UNION
+SELECT EMP_ID, EMP_NAME FROM EMPLOYEE_B;
+
+O/P:
+
+1  RAVI
+2  INDRA
+3  NATH
+4  SAI
+
+Note: Duplicate records are removed.
+
+
+2. UNION ALL: It will fetch data from both tables including duplicates.
+
+SELECT EMP_ID, EMP_NAME FROM EMPLOYEE_A
+UNION ALL
+SELECT EMP_ID, EMP_NAME FROM EMPLOYEE_B;
+
+O/P:
+
+1        RAVI
+2        INDRA
+3        NATH
+2        INDRA
+3        NATH
+4        SAI
+
+
+3. INTERSECT: It will returns only common records from both the tables.
+
+
+
+SELECT EMP_ID, EMP_NAME FROM EMPLOYEE_A
+INTERSECT
+SELECT EMP_ID, EMP_NAME FROM EMPLOYEE_B;
+
+O/P:
+
+2        INDRA
+3        NATH
+
+4. MINUS :  MINUS returns records from first select statment that are not present the second select statment.
+
+
+SELECT EMP_ID, EMP_NAME FROM EMPLOYEE_A
+UNION ALL
+SELECT EMP_ID, EMP_NAME FROM EMPLOYEE_B;
+
+
+O/P: 1   RAVI
+
+
+SELECT EMP_ID, EMP_NAME FROM EMPLOYEE_B
+UNION ALL
+SELECT EMP_ID, EMP_NAME FROM EMPLOYEE_A;
+
+ O/P: 4   SAI
+ 
+******************************************************************************************************************
+
+Subqueries: 
+
+Note: A subquery is a SQL query written inside another SQL query.
+Subqueries are also called as Nested Queries.
+
+
+EMP_ID            EMP_NAME            DEPT_ID              SALARY
+
+101               RAVI                 10                  50000
+102               INDRA                20                  60000
+103               NATH                 10                  70000
+104               SAI                  30                  40000
+105               ANIL                 20                  80000
+106               RAJU                 30                  30000
+
+
+
+To find the employees who are getting more avarega salary.
+
+
+SELECT AVG(SALARY)
+       FROM EMPLOYEE;
+	   
+O/P:  	55000
+
+
+Now need to find who are getting more salary than average:
+
+SELECT * FROM EMPLOYEE
+         WHERE SALARY>55000;
+
+O/P: 
+
+EMP_ID            EMP_NAME            DEPT_ID              SALARY
+
+
+102               INDRA                20                  60000
+103               NATH                 10                  70000
+105               ANIL                 20                  80000
+
+
+Instead of executing two separate queries, we can combine  them using a subquery.
+
+
+SELECT * FROM EMPLOYEE
+         WHERE SALARY > (
+				SELECT AVG(SALARY)
+				FROM EMPLOYEE);
+
+O/P:
+
+EMP_ID            EMP_NAME            DEPT_ID              SALARY
+
+
+102               INDRA                20                  60000
+103               NATH                 10                  70000
+105               ANIL                 20                  80000
+
+Types of Subqueries:
+1. Single-row subquery
+2. Multiple-row subquery
+3. Multiple-column subquery
+4. Correlated subquery
+5. Nested subquery
+
+1. Single-row subquery : It returns only one row.
+
+SELECT * FROM EMPLOYEE WHERE SALARY= (
+						SELECT MAX(SALARY) FROM EMPLOYEE);
+
+O/P:
+105               ANIL                 20                  80000						
+
+SELECT * FROM EMPLOYEE WHERE SALARY= (
+						SELECT MIN(SALARY) FROM EMPLOYEE);
+						
+O/P: 
+106               RAJU                 30                  30000						
+
+,60
+2. Multiple-row subquery: It returns more than one row.
+
+Regarding IN query:
+
+SELECT * FROM EMPLOYEE WHERE DEPT_ID IN(10,20,40);
+
+O/P:
+101               RAVI                 10                  50000
+102               INDRA                20                  60000
+103               NATH                 10                  70000
+105               ANIL                 20                  80000
+
+
+
+SELECT * FROM EMPLOYEE WHERE DEPT_ID IN(
+				SELECT DEPT_ID FROM EMPLOYEE WHERE DEPT_ID (10,20));
+				
+O/P:
+101               RAVI                 10                  50000
+102               INDRA                20                  60000
+103               NATH                 10                  70000
+105               ANIL                 20                  80000				
+				
+				
+3. Multiple-column subquery: It returns two or more columns.
+
+SELECT * FROM EMPLOYEE WHERE (DEPT_ID, SALARY) = (SELECT DEPT_ID,SALARY FROM EMPLOYEE WHERE EMP_NAME='RAVI');
+
+O/P:
+101               RAVI                 10                  50000
+
+
+4.4. Correlated subquery : This subquery depends on the outer query.
+
+
+SELECT  E1.EMP_ID, E1.EMP_NAME, E1.DEPT_ID, E1.SALARY  FROM EMPLOYEE E1
+				WHERE E1.SALARY > ( SELECT AVG(E2.SALARY) FROM EMPLOYEE E2 WHERE E1.DEPT_ID = E2.DEPT_ID);
+				
+O/P:
+
+102               INDRA                20                  60000
+103               NATH                 10                  70000
+105               ANIL                 20                  80000				
+
+
+5. Nested subquery: Writing subquery with in the subquery.
+
+SELECT * FROM EMPLOYEE WHERE DEPT_ID = (
+							SELECT DEPT_ID FROM EMPLOYEE GROUP BY DEPT_ID HAVING AVG(SALARY) = (
+								SELECT MAX(AVG(SALARY)) FROM EMPLOYEE GROUP BY DEPT_ID));
+								
+
+
+First find the higest average salary
+SELECT MAX(AVG(SALARY)) FROM EMPLOYEE GROUP BY DEPT_ID;
+
+restult: 52500
+
+Find the department with that average salary
+
+SELECT DEPT_ID FROM EMPLOYEE GROUP BY DEPT_ID HAVING AVG(SALARY)=52500;
+ 
+result: DEPT_ID=20;
+
+SELECT * FROM EMPLOYEE WHERE DEPT_ID =20;
+
+RESTULT: 
+102               INDRA                20                  60000
+105               ANIL                 20                  80000
+
+*************************************************************************************************************************** 
+*************************************************************************************************************************** 
+
+Today will discuss about GROUP BY AND HAVING CLUSES.
+
+
+TABLE DATA:
+
+EMP_ID            EMP_NAME            DEPTARTMENT              SALARY
+
+101               RAVI                 HR                  50000
+102               INDRA                IT                  60000
+103               NATH                 HR                  70000
+104               SAI                  IT                  40000
+105               ANIL                 SALES               80000
+
+
+GROUP BY CLAUSE: Find the total salary based on department wise.
+
+SELECT DEPARTMENT, SUM(SALARY) FROM EMPLOYEE GROUP BY DEPARTMENT;
+
+O/P:
+
+DEPARTMENT       SUM(SALARY)
+HR               1,20,2000
+IT               1,00,000
+SALES            80,000
+
+HAVING CLUASE: Display department whose total salary is greater than 80,000
+
+SELECT DEPARTMENT, SUM(SALARY) FROM EMPLOYEE GROUP BY DEPARTMENT HAVING SUM(SALARY)>80000;
+
+O/P: 
+
+DEPARTMENT       SUM(SALARY)
+HR               1,20,2000
+IT               1,00,000
+
+
+ORDER BY: The order by clause is used to sort the records in either ascending or descending order based on one or columns.
+
+
+SELECT * FROM EMPLOYEE ORDER BY SALARY ASC;
+
+O/P:
+104               SAI                  IT                  40000
+101               RAVI                 HR                  50000
+102               INDRA                IT                  60000
+103               NATH                 HR                  70000
+105               ANIL                 SALES               80000
+
+SELECT  * FROM EMPLLOYEE ORDER BY EMP_ID ASC;
+
+O/P:
+
+101               RAVI                 HR                  50000
+102               INDRA                IT                  60000
+103               NATH                 HR                  70000
+104               SAI                  IT                  40000
+105               ANIL                 SALES               80000
+
+SELECT  * FROM EMPLLOYEE ORDER BY EMP_ID DESC;
+O/P:
+105               ANIL                 SALES               80000
+104               SAI                  IT                  40000
+103               NATH                 HR                  70000
+102               INDRA                IT                  60000
+101               RAVI                 HR                  50000
+
+SELECT * FROM EMPLOYEE ORDER BY SALARY DESC;
+
+O/P:
+
+105               ANIL                 SALES               80000
+103               NATH                 HR                  70000
+102               INDRA                IT                  60000
+101               RAVI                 HR                  50000
+104               SAI                  IT                  40000
+
+ORDER BY WITH GROUP BY:
+
+Find the department wise total salary and display higest salary first.
+
+SELECT DEPARTMENT , SUM(SALARY) AS TOTAL_SALARY FROM EMPLOYEE 
+					GROUP BY DEPARTMENT
+					ORDER BY TOTAL_SALARY DESC;
+					
+DEPARTMENT       TOTAL_SALARY
+HR               1,20,2000
+IT               1,00,000
+SALES            80,000
+
+DISTINCT KEY WORD: Distinct keyword is used to fetch only unique (non-duplicates) records from table.
+
+
+SELECT DISCTINCT DEPARMENT FROM EPLOHYEE;
+
+O/P:
+
+101               RAVI                 HR                  50000
+102               INDRA                IT                  60000
+105               ANIL                 SALES               80000
+
+
+CASE STATEMENT:  It used to apply conditional logic in SQL. It works similalry to if-else condition in JAVA/.NET/COBOL/EXCEL/PYTHON
+
+
+>75000 = HIGH SALARY
+BETWEEN 50000 TO 70000 = MEDIUM
+<50000 = LOW
+
+SELECT EMP_NAME , SALARY,
+		CASE
+		    WHEN SALARY>=75000 THEN 'HIGH SALARY'
+			WHEN SALARY>=45000 THEN 'MEDUIM SALARY'
+			ELSE 'LOW SALARY'
+		END  AS SALARY_CATEGORY
+	FROM EMPLOYEE;
+
+
+O/P:
+
+EMP_NAME    SALARY  SALARY_CATEGORY
+
+RAVI        50000   MEDUIM SALARY
+INDRA       60000   MEDUIM SALARY
+NATH        70000   MEDUIM SALARY
+SAI         40000   LOW SALARY
+ANIL        80000	HIGH SALARY
+
+SELECT EMP_NAME, DEPARTMENT,
+		CASE
+			WHEN DEPARTMENT = 'IT' THEN 'TECHINICAL TEAM'
+			WHEN DEPARTMENT = 'HR' THEN 'HUMAN RESOURCE'
+			WHEN DEPARTMENT = 'SALES' THEN 'SALES TEAM'
+		END AS DEPT_DESCRIPTION
+FROM EMPLOYEE;		
+
+EMP_NAME    DEPARTMENT       DEPARTMENT_DESCRIPTION
+
+RAVI          HR             HUMAN RESOURCE
+INDRA         IT             TECHINICAL TEAM
+NATH          HR             HUMAN RESOURCE
+SAI           IT             TECHINICAL TEAM
+ANIL          SALES          SALES TEAM
